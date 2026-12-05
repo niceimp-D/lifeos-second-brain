@@ -1,0 +1,102 @@
+# sample_config.toml — a complete, synthetic four-layer life plan.
+# Currency and numbers are illustrative. Names are fictional.
+
+schema_version = "1.2"
+owner_alias = "operator"          # never a real name in this repository
+timezone = "UTC"          # set to your own zone
+
+# ---------------------------------------------------------------------------
+# 1. VISION — the 10-year direction. Five lines maximum, on purpose.
+# ---------------------------------------------------------------------------
+[vision]
+statement = """
+Build work that compounds: systems other people can run without me,
+a family life that is present rather than scheduled, and a body that
+still works at 70.
+"""
+principles = [
+  "Prefer reversible decisions when information is thin.",
+  "Write it down before deciding it twice.",
+  "One deep hour beats four shallow ones.",
+]
+
+# ---------------------------------------------------------------------------
+# 2. GOALS — what must be true by the end of the year.
+# ---------------------------------------------------------------------------
+[[goals]]
+id = "G-2026-01"
+title = "Ship one internal tool used daily by someone other than me"
+horizon = "2026"
+key_results = [
+  "20 consecutive weekdays of real usage",
+  "zero data-loss incidents",
+  "onboarding doc that a new operator can follow in 30 minutes",
+]
+status = "on_track"
+
+[[goals]]
+id = "G-2026-02"
+title = "Run a half marathon without knee pain"
+horizon = "2026"
+key_results = ["21.1 km under 2:15", "no missed strength session for 8 weeks"]
+status = "at_risk"
+risk_note = "travel weeks break the long run; move it to day 1 of travel"
+
+# ---------------------------------------------------------------------------
+# 3. QUARTERS — what is actually being done now.
+# ---------------------------------------------------------------------------
+[[quarters]]
+id = "Q4-2026"
+window = "2026-10-01..2026-12-31"
+theme = "Finish and delete"
+objectives = [
+  { id = "O-1", text = "Close the two projects that no longer earn their upkeep", links = ["G-2026-01"] },
+  { id = "O-2", text = "Rebuild the morning routine around one deep hour", links = [] },
+  { id = "O-3", text = "Two long runs per week, one strength session", links = ["G-2026-02"] },
+]
+review_dates = ["2026-11-01", "2026-12-01"]
+
+# ---------------------------------------------------------------------------
+# 4. ROUTINES — what happens on a normal day.
+# ---------------------------------------------------------------------------
+[[routines]]
+id = "R-01"
+label = "Wake, water, no phone for 20 minutes"
+cadence = "daily"
+weight = 1
+[[routines]]
+id = "R-02"
+label = "Deep hour on the quarter objective"
+cadence = "weekdays"
+weight = 3
+[[routines]]
+id = "R-03"
+label = "20 minutes movement"
+cadence = "daily"
+weight = 2
+[[routines]]
+id = "R-04"
+label = "Evening journal (3 lines minimum)"
+cadence = "daily"
+weight = 1
+[[routines]]
+id = "R-05"
+label = "Weekly review accepted or rejected, never skipped"
+cadence = "sunday"
+weight = 3
+[[routines]]
+id = "R-06"
+label = "Inbox to zero, debts of the week paid"
+cadence = "friday"
+weight = 1
+
+# ---------------------------------------------------------------------------
+# Review protocol — how the AI may propose changes.
+# ---------------------------------------------------------------------------
+[review]
+cadence = "weekly"
+model_group = "reasoning"
+max_plan_candidates = 3
+require_evidence = true
+forbid_direct_write = true
+output_schema = "docs/architecture.md#proposal-schema"
